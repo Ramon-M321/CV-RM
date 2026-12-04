@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramon Machado Valero — Desenvolvedor Web em Início de Carreira</title>
+  <meta name="description" content="Portfólio profissional de Ramon Machado Valero (Ramon-M321). Desenvolvedor em início de carreira focado em oportunidades de estágio em Desenvolvimento Web, Front-end e Back-end." />
+  <meta name="keywords" content="Ramon Machado Valero, Ramon-M321, Desenvolvedor Web, Estágio TI, Front-end, Back-end, Portfólio, GitHub" />
+  <meta name="author" content="Ramon Machado Valero" />
+  <meta name="theme-color" content="#0a0d14" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ramon Machado Valero — Portfólio de Desenvolvimento" />
+  <meta property="og:description" content="Explorando o desenvolvimento de software, construindo projetos e transformando conhecimento em soluções práticas." />
+  <meta property="og:image" content="https://github.com/Ramon-M321.png" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#0a0d14',
+            surface: '#111622',
+            elevated: '#182032',
+            borderSubtle: '#1f293d',
+            accentBlue: '#3b82f6',
+            accentPurple: '#8b5cf6',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #0a0d14;
+      --bg-surface: #111622;
+      --bg-elevated: #182032;
+      --border-subtle: #1f293d;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Padrão sutil de grade técnica no fundo */
+    .tech-grid-bg {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(31, 41, 61, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 61, 0.28) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
+    }
+
+    /* Animação suave via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f293d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Foco visível para acessibilidade */
+    :focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Barra de Notificação Flutuante (Toast para feedback sem alert()) -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-[#182032] border border-[#2d3b57] text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+      <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+      <span id="toast-message">Mensagem copiada!</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho / Navegação Fixa -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#0a0d14]/85 backdrop-blur-md border-b border-[#1f293d]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo Estilo Terminal -->
+      <a href="#inicio" class="font-mono text-sm sm:text-base font-medium text-slate-100 hover:text-blue-400 transition-colors flex items-center gap-1.5" aria-label="Voltar ao início">
+        <span class="text-blue-500">~/</span><span>ramon-m321</span><span class="inline-block w-2 h-4 bg-blue-500/80 animate-pulse ml-0.5"></span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400" aria-label="Navegação principal">
+        <a href="#sobre" class="hover:text-slate-100 transition-colors">Sobre</a>
+        <a href="#habilidades" class="hover:text-slate-100 transition-colors">Habilidades</a>
+        <a href="#projetos" class="hover:text-slate-100 transition-colors">Projetos</a>
+        <a href="#formacao" class="hover:text-slate-100 transition-colors">Formação</a>
+        <a href="#github-atividade" class="hover:text-slate-100 transition-colors">GitHub</a>
+        <a href="#contato" class="px-3.5 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] text-slate-200 hover:border-blue-500/50 hover:text-white transition-all">Contato</a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu de navegação" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:bg-[#111622] border border-transparent hover:border-[#1f293d] transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Expansível -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111622] border-b border-[#1f293d] px-4 pt-2 pb-5 space-y-1">
+      <a href="#sobre" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-[#182032] hover:text-white">Sobre</a>
+      <a href="#habilidades" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-[#182032] hover:text-white">Habilidades</a>
+      <a href="#projetos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-[#182032] hover:text-white">Projetos</a>
+      <a href="#formacao" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-[#182032] hover:text-white">Formação</a>
+      <a href="#github-atividade" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-[#182032] hover:text-white">Atividade no GitHub</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-blue-400 hover:bg-[#182032]">Contato</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         1. HERO SECTION
+    =========================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 border-b border-[#1f293d]/70">
+      <div class="absolute inset-0 tech-grid-bg pointer-events-none" aria-hidden="true"></div>
+      <!-- Brilho sutil e controlado no topo -->
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[220px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-14">
+          
+          <!-- Texto Principal -->
+          <div class="max-w-2xl space-y-6">
+            <!-- Badge de Status -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111622] border border-[#1f293d] text-xs sm:text-sm text-slate-300">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Disponível para estágio em Desenvolvimento Web</span>
+            </div>
+
+            <!-- Nome e Identificação -->
+            <div class="space-y-2">
+              <p class="font-mono text-xs sm:text-sm text-blue-400 tracking-wide">
+                Ramon Machado Valero · Desenvolvedor em Início de Carreira
+              </p>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-50 leading-[1.18]">
+                Olá, sou Ramon. Desenvolvedor em construção, interessado em tecnologia e soluções digitais.
+              </h1>
+            </div>
+
+            <!-- Subtítulo -->
+            <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+              Explorando o desenvolvimento de software, construindo projetos e transformando conhecimento em soluções práticas.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a href="#projetos" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all shadow-sm">
+                <span>Ver projetos</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a href="#contato" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#111622] hover:bg-[#182032] border border-[#1f293d] hover:border-slate-600 text-slate-200 text-sm font-medium transition-all">
+                <span>Entrar em contato</span>
+              </a>
+
+              <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-[#111622] text-sm font-mono transition-colors" aria-label="Acessar perfil no GitHub">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+                <span>github.com/Ramon-M321</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card Visual / Avatar do GitHub -->
+          <div class="flex-shrink-0 flex justify-start lg:justify-end">
+            <div class="relative p-5 rounded-2xl bg-[#111622] border border-[#1f293d] max-w-xs w-full">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#1f293d]">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500">profile.json</span>
+              </div>
+
+              <div class="flex flex-col items-center text-center">
+                <div class="relative mb-4">
+                  <img
+                    id="hero-avatar"
+                    src="https://github.com/Ramon-M321.png"
+                    alt="Foto de perfil de Ramon Machado Valero no GitHub"
+                    onerror="this.onerror=null; this.src='https://placehold.co/240x240/182032/94a3b8?text=RM';"
+                    class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border border-[#2a3752] bg-[#182032]"
+                  />
+                </div>
+                <h2 class="text-base font-semibold text-slate-100">Ramon Machado Valero</h2>
+                <p id="hero-gh-login" class="font-mono text-xs text-slate-400 mt-0.5">@Ramon-M321</p>
+                <p id="hero-gh-bio" class="text-xs text-slate-400 mt-3 leading-relaxed">
+                  Foco em Desenvolvimento Web, lógica de programação e aprendizado contínuo.
+                </p>
+
+                <div class="w-full grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-[#1f293d] font-mono text-xs">
+                  <div class="p-2 rounded-lg bg-[#0a0d14] border border-[#1f293d]">
+                    <span class="block text-slate-500 text-[10px] uppercase">Repositórios</span>
+                    <span id="hero-repo-count" class="text-slate-100 font-semibold">—</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[#0a0d14] border border-[#1f293d]">
+                    <span class="block text-slate-500 text-[10px] uppercase">Foco Atual</span>
+                    <span class="text-blue-400 font-semibold">Estágio Dev</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. SOBRE MIM
+    =========================================== -->
+    <section id="sobre" class="py-20 sm:py-24 border-b border-[#1f293d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">01. Sobre mim</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight mb-6">
+            Base sólida em lógica, prática constante e foco em evolução profissional
+          </h2>
+
+          <div class="space-y-4 text-slate-300 text-base leading-relaxed">
+            <p>
+              Sou estudante e desenvolvedor em início de carreira, com interesse genuíno em entender como aplicações web funcionam de ponta a ponta — desde a estruturação de interfaces claras até a organização de dados e regras de negócio.
+            </p>
+            <p>
+              Minha trajetória de aprendizado é guiada pela prática: estudo fundamentos de lógica de programação, desenvolvimento front-end, programação back-end e bancos de dados relacionais, aplicando cada conceito na construção de exercícios e projetos reais publicados no GitHub.
+            </p>
+            <p>
+              Busco minha primeira oportunidade de estágio em Desenvolvimento Web, Front-end ou Back-end, onde eu possa colaborar com profissionais da área, absorver boas práticas de engenharia de software e contribuir com dedicação, organização e compromisso técnico.
+            </p>
+          </div>
+
+          <!-- Pilares objetivos sem exageros -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            <div class="p-4 rounded-xl bg-[#111622] border border-[#1f293d]">
+              <span class="font-mono text-xs text-blue-400">01 // Fundamentos</span>
+              <h3 class="text-sm font-medium text-slate-100 mt-1">Lógica & Estrutura</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Prática contínua de algoritmos, estruturas básicas e modelagem relacional.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#111622] border border-[#1f293d]">
+              <span class="font-mono text-xs text-purple-400">02 // Prática</span>
+              <h3 class="text-sm font-medium text-slate-100 mt-1">Código Versionado</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Uso diário de Git e GitHub para registrar evolução, exercícios e projetos web.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#111622] border border-[#1f293d]">
+              <span class="font-mono text-xs text-blue-400">03 // Objetivo</span>
+              <h3 class="text-sm font-medium text-slate-100 mt-1">Primeira Experiência</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Disposição para aprender rotinas de equipe, code review e entregas reais.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. HABILIDADES TÉCNICAS
+    =========================================== -->
+    <section id="habilidades" class="py-20 sm:py-24 border-b border-[#1f293d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">02. Habilidades Técnicas</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight">
+            Tecnologias, ferramentas e fundamentos estudados
+          </h2>
+          <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+            Conjunto de tecnologias utilizadas nos estudos, cursos concluídos e repositórios públicos — sem métricas artificiais.
+          </p>
+        </div>
+
+        <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          
+          <!-- Categoria: Front-end -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-[#2d3b57] transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-medium text-slate-100">Front-end</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">HTML5</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">CSS3</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">JavaScript</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Design Responsivo</span>
+            </div>
+          </div>
+
+          <!-- Categoria: Back-end & Lógica -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-[#2d3b57] transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-medium text-slate-100">Back-end & Lógica</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">Python</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">C</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Lógica de Programação</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Portugol</span>
+            </div>
+          </div>
+
+          <!-- Categoria: Banco de Dados -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-[#2d3b57] transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-medium text-slate-100">Banco de Dados</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">MySQL</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Modelagem Relacional Básica</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Consultas SQL</span>
+            </div>
+          </div>
+
+          <!-- Categoria: Ferramentas & Versionamento -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-[#2d3b57] transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-medium text-slate-100">Ferramentas & Versionamento</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">Git</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">Visual Studio Code</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">GitHub Codespaces</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">Pacote Office</span>
+            </div>
+          </div>
+
+          <!-- Categoria: Detectadas Dinamicamente no GitHub -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-[#2d3b57] transition-colors md:col-span-2">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </div>
+                <h3 class="text-base font-medium text-slate-100">Detectadas nos Repositórios (GitHub API)</h3>
+              </div>
+              <span class="font-mono text-[11px] text-slate-500">Sincronizado</span>
+            </div>
+            <div id="dynamic-skills-tags" class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#0a0d14] border border-[#1f293d] font-mono text-xs text-slate-400 animate-pulse">
+                Analisando repositórios de Ramon-M321...
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. PROJETOS EM DESTAQUE (DINÂMICO VIA GITHUB)
+    =========================================== -->
+    <section id="projetos" class="py-20 sm:py-24 border-b border-[#1f293d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">03. Projetos & Repositórios</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight">
+              Projetos públicos no GitHub
+            </h2>
+            <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+              Repositórios reais carregados diretamente do perfil <span class="font-mono text-slate-300">@Ramon-M321</span>, ordenados por atualização recente.
+            </p>
+          </div>
+
+          <!-- Filtros de Linguagem -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar projetos por tecnologia">
+            <button type="button" data-filter="ALL" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono bg-blue-600 text-white border border-blue-500 transition-colors">
+              Todos
+            </button>
+          </div>
+        </div>
+
+        <!-- Grade de Projetos (Skeleton inicial -> substituído via JS) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Skeleton Card 1 -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] space-y-4 animate-pulse">
+            <div class="h-5 w-2/3 bg-[#182032] rounded"></div>
+            <div class="space-y-2">
+              <div class="h-3.5 w-full bg-[#182032] rounded"></div>
+              <div class="h-3.5 w-4/5 bg-[#182032] rounded"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="h-6 w-16 bg-[#182032] rounded-md"></div>
+              <div class="h-6 w-20 bg-[#182032] rounded-md"></div>
+            </div>
+          </div>
+          <!-- Skeleton Card 2 -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] space-y-4 animate-pulse">
+            <div class="h-5 w-1/2 bg-[#182032] rounded"></div>
+            <div class="space-y-2">
+              <div class="h-3.5 w-full bg-[#182032] rounded"></div>
+              <div class="h-3.5 w-3/4 bg-[#182032] rounded"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="h-6 w-16 bg-[#182032] rounded-md"></div>
+            </div>
+          </div>
+          <!-- Skeleton Card 3 -->
+          <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] space-y-4 animate-pulse hidden lg:block">
+            <div class="h-5 w-3/5 bg-[#182032] rounded"></div>
+            <div class="space-y-2">
+              <div class="h-3.5 w-full bg-[#182032] rounded"></div>
+              <div class="h-3.5 w-2/3 bg-[#182032] rounded"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <div class="h-6 w-20 bg-[#182032] rounded-md"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fallback Gracioso caso a API falhe ou não haja repositórios -->
+        <div id="projects-fallback" class="hidden mt-6 p-6 rounded-2xl bg-[#111622] border border-[#1f293d]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 id="fallback-title" class="text-base font-medium text-slate-100">
+                Consulta em tempo real indisponível no momento
+              </h3>
+              <p id="fallback-desc" class="text-sm text-slate-400">
+                Não foi possível carregar os repositórios diretamente pela API pública do GitHub agora. Você pode visualizar todos os projetos e códigos diretamente no perfil oficial.
+              </p>
+            </div>
+            <a href="https://github.com/Ramon-M321?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#182032] hover:bg-blue-600 border border-[#2a3752] hover:border-blue-500 text-slate-100 text-sm font-medium transition-all shrink-0">
+              <span>Abrir repositórios no GitHub</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. EXPERIÊNCIA E FORMAÇÃO
+    =========================================== -->
+    <section id="formacao" class="py-20 sm:py-24 border-b border-[#1f293d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">04. Formação & Trajetória</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight">
+            Cursos concluídos e desenvolvimento contínuo
+          </h2>
+          <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+            Registro transparente das qualificações comprovadas e da preparação prática para a primeira oportunidade profissional.
+          </p>
+        </div>
+
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Timeline de Formação e Cursos -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="relative pl-6 border-l border-[#1f293d] space-y-8">
+              
+              <!-- Item 1 -->
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-[#0a0d14]"></span>
+                <div class="p-5 rounded-2xl bg-[#111622] border border-[#1f293d]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="font-mono text-xs text-blue-400">Concluído · Novembro / 2025</span>
+                    <span class="px-2.5 py-0.5 rounded-md bg-[#182032] border border-[#1f293d] font-mono text-[11px] text-slate-300">Curso Técnico / Qualificação</span>
+                  </div>
+                  <h3 class="text-base font-semibold text-slate-100">Curso Básico de Banco de Dados MySQL</h3>
+                  <p class="text-sm text-slate-400 mt-1">Escola Almirante Barroso</p>
+                  <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Fundamentos de bancos de dados relacionais, criação de tabelas, tipos de dados, chaves primárias/estrangeiras e manipulação de registros com SQL no ambiente MySQL.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-purple-500 ring-4 ring-[#0a0d14]"></span>
+                <div class="p-5 rounded-2xl bg-[#111622] border border-[#1f293d]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="font-mono text-xs text-purple-400">Concluído · Novembro / 2025</span>
+                    <span class="px-2.5 py-0.5 rounded-md bg-[#182032] border border-[#1f293d] font-mono text-[11px] text-slate-300">Produtividade & Ferramentas</span>
+                  </div>
+                  <h3 class="text-base font-semibold text-slate-100">Curso Introdutório de Aplicativos Microsoft Office</h3>
+                  <p class="text-sm text-slate-400 mt-1">Escola Almirante Barroso</p>
+                  <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Utilização prática de ferramentas essenciais para documentação técnica, organização de planilhas, relatórios e rotinas administrativas corporativas.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-4 ring-[#0a0d14]"></span>
+                <div class="p-5 rounded-2xl bg-[#111622] border border-[#1f293d]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="font-mono text-xs text-slate-400">Em andamento · Contínuo</span>
+                    <span class="px-2.5 py-0.5 rounded-md bg-[#182032] border border-[#1f293d] font-mono text-[11px] text-slate-300">Prática Autodidata</span>
+                  </div>
+                  <h3 class="text-base font-semibold text-slate-100">Desenvolvimento Prático & Estudos em Programação</h3>
+                  <p class="text-sm text-slate-400 mt-1">Projetos Próprios & Repositórios no GitHub</p>
+                  <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Construção de aplicações web com HTML, CSS e JavaScript, resolução de problemas de lógica em Python, C e Portugol, e controle de versão utilizando Git e GitHub.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Nota Transparente sobre Experiência Profissional -->
+          <div class="lg:col-span-5">
+            <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] h-full flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-300">
+                  <span>Experiência Profissional</span>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-100">
+                  Em busca da primeira oportunidade formal em Tecnologia
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Ainda não possuo experiência profissional formal registrada em carteira na área de desenvolvimento. Todo o meu histórico técnico atual está documentado por meio dos cursos concluídos e dos códigos públicos publicados no meu GitHub.
+                </p>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Encaro essa etapa com seriedade: busco um ambiente de estágio onde eu possa aprender com desafios reais, seguir padrões de código da equipe e evoluir consistentemente.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-[#1f293d]">
+                <a href="#contato" class="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors">
+                  <span>Conversar sobre oportunidades de estágio</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. ATIVIDADE NO GITHUB (DINÂMICO)
+    =========================================== -->
+    <section id="github-atividade" class="py-20 sm:py-24 border-b border-[#1f293d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">05. Atividade no GitHub</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight">
+              Métricas e histórico público de código
+            </h2>
+            <p class="text-sm text-slate-400 mt-2">
+              Dados obtidos diretamente da API pública do GitHub para <span class="font-mono text-slate-300">Ramon-M321</span>.
+            </p>
+          </div>
+          <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111622] hover:bg-[#182032] border border-[#1f293d] text-xs font-mono text-slate-200 transition-colors self-start sm:self-auto">
+            <span>Ver perfil completo</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Coluna Esquerda: Contadores & Distribuição de Linguagens -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Contadores Reais -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-[#111622] border border-[#1f293d]">
+                <span class="font-mono text-xs text-slate-400 block">Repositórios Públicos</span>
+                <span id="stat-public-repos" class="text-2xl sm:text-3xl font-semibold text-slate-100 mt-1 block">—</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-[#111622] border border-[#1f293d]">
+                <span class="font-mono text-xs text-slate-400 block">Linguagens Detectadas</span>
+                <span id="stat-languages-count" class="text-2xl sm:text-3xl font-semibold text-blue-400 mt-1 block">—</span>
+              </div>
+            </div>
+
+            <!-- Distribuição Proporcional por Repositório -->
+            <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d]">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-medium text-slate-100">Linguagens nos Repositórios</h3>
+                <span class="font-mono text-[11px] text-slate-500">Por nº de repos</span>
+              </div>
+
+              <!-- Barra Segmentada -->
+              <div id="language-bar" class="w-full h-2.5 rounded-full bg-[#182032] overflow-hidden flex gap-0.5 mb-4">
+                <div class="w-full bg-slate-700 animate-pulse"></div>
+              </div>
+
+              <!-- Legenda das Linguagens -->
+              <div id="language-legend" class="space-y-2.5 text-xs">
+                <p class="text-slate-500 font-mono">Carregando distribuição...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Atividade Recente (Eventos / Atualizações) -->
+          <div class="lg:col-span-7">
+            <div class="p-6 rounded-2xl bg-[#111622] border border-[#1f293d] h-full">
+              <div class="flex items-center justify-between mb-5">
+                <h3 class="text-sm font-medium text-slate-100">Atividade Pública Recente</h3>
+                <span class="font-mono text-[11px] text-slate-500">GitHub Events / Updates</span>
+              </div>
+
+              <div id="github-activity-list" class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] animate-pulse">
+                  <div class="h-3.5 w-3/4 bg-[#182032] rounded mb-2"></div>
+                  <div class="h-3 w-1/3 bg-[#182032] rounded"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] animate-pulse">
+                  <div class="h-3.5 w-2/3 bg-[#182032] rounded mb-2"></div>
+                  <div class="h-3 w-1/4 bg-[#182032] rounded"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         7. OBJETIVO PROFISSIONAL
+    =========================================== -->
+    <section id="objetivo" class="py-16 sm:py-20 border-b border-[#1f293d]/70 bg-[#0d111a]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal p-6 sm:p-8 rounded-2xl bg-[#111622] border border-[#1f293d] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl space-y-3">
+            <p class="font-mono text-xs uppercase tracking-widest text-purple-400">06. Objetivo Profissional</p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-slate-100">
+              Aberto a oportunidades de estágio e aprendizagem em tecnologia
+            </h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Busco integrar uma equipe de desenvolvimento onde eu possa aplicar meus conhecimentos iniciais, aprender novas ferramentas no dia a dia e contribuir com comprometimento e vontade de evoluir.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
+            <div class="px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs font-mono text-slate-200 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              <span>Estágio em Desenvolvimento Web</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs font-mono text-slate-200 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+              <span>Estágio em Front-end</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs font-mono text-slate-200 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              <span>Estágio em Back-end</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs font-mono text-slate-200 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+              <span>Programas de Aprendizagem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         8. CONTATO
+    =========================================== -->
+    <section id="contato" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Informações Diretas de Contato -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-blue-400 mb-2">07. Contato</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-slate-100 tracking-tight">
+                Vamos conversar?
+              </h2>
+              <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                Estou disponível para entrevistas, processos seletivos de estágio e conversas sobre oportunidades na área de desenvolvimento de software.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Card E-mail com Botão Copiar -->
+              <div class="p-4 rounded-xl bg-[#111622] border border-[#1f293d] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block font-mono text-[11px] text-slate-500">E-mail profissional</span>
+                  <a href="mailto:ramonvalero321@gmail.com" class="text-sm text-slate-100 hover:text-blue-400 transition-colors truncate block">
+                    ramonvalero321@gmail.com
+                  </a>
+                </div>
+                <button id="copy-email-btn" type="button" class="px-3 py-2 rounded-lg bg-[#182032] hover:bg-blue-600 border border-[#2a3752] hover:border-blue-500 text-xs font-mono text-slate-200 hover:text-white transition-all shrink-0" aria-label="Copiar endereço de e-mail">
+                  Copiar
+                </button>
+              </div>
+
+              <!-- Card GitHub -->
+              <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-[#111622] border border-[#1f293d] hover:border-blue-500/40 flex items-center justify-between gap-3 transition-colors group">
+                <div>
+                  <span class="block font-mono text-[11px] text-slate-500">GitHub</span>
+                  <span class="text-sm text-slate-100 group-hover:text-blue-400 transition-colors">github.com/Ramon-M321</span>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulário Funcional (Prepara e-mail ou copia mensagem) -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-[#111622] border border-[#1f293d] space-y-4">
+              <h3 class="text-base font-medium text-slate-100 mb-1">Enviar mensagem direta</h3>
+              <p class="text-xs text-slate-400 mb-4">
+                Preencha os campos abaixo para abrir seu aplicativo de e-mail já estruturado ou copie a mensagem pronta.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">Seu nome</label>
+                  <input id="sender-name" name="name" type="text" required placeholder="Ex: Ana Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] focus:border-blue-500 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">Assunto</label>
+                  <input id="sender-subject" name="subject" type="text" required placeholder="Oportunidade de Estágio" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] focus:border-blue-500 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">Mensagem</label>
+                <textarea id="sender-message" name="message" rows="4" required placeholder="Olá Ramon, vi seu portfólio e gostaria de conversar sobre uma oportunidade..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] focus:border-blue-500 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-colors resize-y"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors">
+                  <span>Abrir no cliente de e-mail</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </button>
+                <button id="copy-formatted-msg" type="button" class="px-4 py-2.5 rounded-xl bg-[#182032] hover:bg-[#1f293d] border border-[#2a3752] text-xs font-mono text-slate-300 transition-colors">
+                  Copiar texto da mensagem
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-[#1f293d] bg-[#080a10] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>
+        © <span id="current-year">2026</span> Ramon Machado Valero. Desenvolvido com foco em clareza e código limpo.
+      </p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="#inicio" class="hover:text-slate-300 transition-colors">Topo ↑</a>
+        <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
+        <a href="mailto:ramonmachado2453@gmail.com" class="hover:text-slate-300 transition-colors">E-mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT: INTEGRAÇÃO GITHUB API & INTERATIVIDADE
+  =========================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const GITHUB_USERNAME = 'Ramon-M321';
+      const API_USER_URL = `https://api.github.com/users/${GITHUB_USERNAME}`;
+      const API_REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
+      const API_EVENTS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=10`;
+
+      // Cores discretas associadas às linguagens de programação
+      const LANGUAGE_COLORS = {
+        HTML: '#e34c26',
+        CSS: '#563d7c',
+        JavaScript: '#f1e05a',
+        TypeScript: '#3178c6',
+        Python: '#3572A5',
+        C: '#555555',
+        'C++': '#f34b7d',
+        Java: '#b07219',
+        PHP: '#4F5D95',
+        SQL: '#e38c00',
+        Portugol: '#3b82f6',
+        Shell: '#89e051'
+      };
+
+      let allRepositories = [];
+      let currentFilter = 'ALL';
+
+      // Atualiza ano no rodapé
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // ==========================================
+      // 1. UTILITÁRIOS DE UI (TOAST E CLIPBOARD)
+      // ==========================================
+      let toastTimeout = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast-notification');
+        const toastMsg = document.getElementById('toast-message');
+        if (!toast || !toastMsg) return;
+
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 3000);
+      }
+
+      // Cópia compatível com iframes usando execCommand
+      function copyTextToClipboard(text, successFeedback) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successFeedback);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(textArea);
+      }
+
+      // Escape básico para evitar XSS ao renderizar strings da API
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Formata data ISO para pt-BR
+      function formatDate(isoString) {
+        if (!isoString) return '';
+        try {
+          const date = new Date(isoString);
+          return new Intl.DateTimeFormat('pt-BR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }).format(date);
+        } catch {
+          return '';
+        }
+      }
+
+      // ==========================================
+      // 2. MENU MOBILE & SCROLL REVEAL
+      // ==========================================
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // IntersectionObserver para revelação suave
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // ==========================================
+      // 3. INTERAÇÕES DE CONTATO
+      // ==========================================
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          copyTextToClipboard('ramonmachado2453@gmail.com', 'E-mail copiado: ramonmachado2453@gmail.com');
+        });
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const subject = document.getElementById('sender-subject').value.trim();
+          const message = document.getElementById('sender-message').value.trim();
+
+          const fullBody = `Olá Ramon,\n\n${message}\n\nAtenciosamente,\n${name}`;
+          const mailtoUrl = `mailto:ramonmachado2453@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+          window.location.href = mailtoUrl;
+          showToast('Abrindo cliente de e-mail...');
+        });
+      }
+
+      const copyFormattedBtn = document.getElementById('copy-formatted-msg');
+      if (copyFormattedBtn) {
+        copyFormattedBtn.addEventListener('click', () => {
+          const name = document.getElementById('sender-name').value.trim() || '[Seu Nome]';
+          const subject = document.getElementById('sender-subject').value.trim() || 'Contato via Portfólio';
+          const message = document.getElementById('sender-message').value.trim() || 'Olá Ramon, gostaria de conversar sobre uma oportunidade.';
+          const formatted = `Para: ramonmachado2453@gmail.com\nAssunto: ${subject}\n\nOlá Ramon,\n\n${message}\n\nAtenciosamente,\n${name}`;
+          copyTextToClipboard(formatted, 'Mensagem formatada copiada!');
+        });
+      }
+
+      // ==========================================
+      // 4. INTEGRAÇÃO COM A API PÚBLICA DO GITHUB
+      // ==========================================
+      async function fetchGitHubData() {
+        try {
+          const [userRes, reposRes, eventsRes] = await Promise.all([
+            fetch(API_USER_URL),
+            fetch(API_REPOS_URL),
+            fetch(API_EVENTS_URL)
+          ]);
+
+          if (!userRes.ok || !reposRes.ok) {
+            throw new Error(`GitHub API status: ${userRes.status} / ${reposRes.status}`);
+          }
+
+          const userData = await userRes.json();
+          const reposData = await reposRes.json();
+          const eventsData = eventsRes.ok ? await eventsRes.json() : [];
+
+          renderUserProfile(userData);
+          processRepositories(Array.isArray(reposData) ? reposData : []);
+          renderGitHubActivity(Array.isArray(eventsData) ? eventsData : [], Array.isArray(reposData) ? reposData : []);
+
+        } catch (error) {
+          console.warn('Aviso ao consultar GitHub API:', error);
+          handleGitHubFallback();
+        }
+      }
+
+      function renderUserProfile(user) {
+        const avatarEl = document.getElementById('hero-avatar');
+        const loginEl = document.getElementById('hero-gh-login');
+        const bioEl = document.getElementById('hero-gh-bio');
+        const heroRepoCount = document.getElementById('hero-repo-count');
+        const statPublicRepos = document.getElementById('stat-public-repos');
+
+        if (avatarEl && user.avatar_url) {
+          avatarEl.src = user.avatar_url;
+        }
+        if (loginEl && user.login) {
+          loginEl.textContent = `@${user.login}`;
+        }
+        if (bioEl && user.bio && user.bio.trim().length > 0) {
+          bioEl.textContent = user.bio;
+        }
+        const repoCount = typeof user.public_repos === 'number' ? user.public_repos : 0;
+        if (heroRepoCount) heroRepoCount.textContent = repoCount;
+        if (statPublicRepos) statPublicRepos.textContent = repoCount;
+      }
+
+      function processRepositories(repos) {
+        // Filtra repositórios próprios primeiro, mantendo forks sinalizados se houver poucos
+        const nonForks = repos.filter(r => !r.fork);
+        allRepositories = nonForks.length > 0 ? nonForks : repos;
+
+        // Extrai linguagens reais dos repositórios
+        const languageCounts = {};
+        allRepositories.forEach(repo => {
+          if (repo.language) {
+            languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1;
+          }
+        });
+
+        const detectedLanguages = Object.keys(languageCounts).sort(
+          (a, b) => languageCounts[b] - languageCounts[a]
+        );
+
+        // Atualiza contador de linguagens
+        const statLangCount = document.getElementById('stat-languages-count');
+        if (statLangCount) {
+          statLangCount.textContent = detectedLanguages.length;
+        }
+
+        // Atualiza seção de Habilidades Dinâmicas
+        renderDynamicSkills(detectedLanguages);
+
+        // Atualiza barra e legenda de linguagens na seção Atividade no GitHub
+        renderLanguageDistribution(languageCounts, detectedLanguages);
+
+        // Renderiza botões de filtro e cards dos projetos
+        renderProjectFilters(detectedLanguages);
+        renderProjectsGrid(allRepositories);
+      }
+
+      function renderDynamicSkills(languages) {
+        const container = document.getElementById('dynamic-skills-tags');
+        if (!container) return;
+
+        if (languages.length === 0) {
+          container.innerHTML = `
+            <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-400">
+              Nenhuma linguagem principal classificada nos repositórios públicos ainda
+            </span>
+          `;
+          return;
+        }
+
+        container.innerHTML = languages.map(lang => {
+          const dotColor = LANGUAGE_COLORS[lang] || '#3b82f6';
+          return `
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-200">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${dotColor};"></span>
+              <span>${escapeHTML(lang)}</span>
+            </span>
+          `;
+        }).join('');
+      }
+
+      function renderLanguageDistribution(counts, sortedLangs) {
+        const barEl = document.getElementById('language-bar');
+        const legendEl = document.getElementById('language-legend');
+        if (!barEl || !legendEl) return;
+
+        const totalWithLang = sortedLangs.reduce((acc, lang) => acc + counts[lang], 0);
+
+        if (totalWithLang === 0) {
+          barEl.innerHTML = `<div class="w-full bg-slate-700/50"></div>`;
+          legendEl.innerHTML = `<p class="text-slate-400 text-xs">Os repositórios públicos atuais ainda não possuem linguagens detectadas automaticamente pelo GitHub.</p>`;
+          return;
+        }
+
+        barEl.innerHTML = sortedLangs.map(lang => {
+          const widthPct = ((counts[lang] / totalWithLang) * 100).toFixed(1);
+          const color = LANGUAGE_COLORS[lang] || '#3b82f6';
+          return `<div style="width: ${widthPct}%; background-color: ${color};" title="${escapeHTML(lang)}: ${counts[lang]} repositório(s)"></div>`;
+        }).join('');
+
+        legendEl.innerHTML = sortedLangs.map(lang => {
+          const count = counts[lang];
+          const color = LANGUAGE_COLORS[lang] || '#3b82f6';
+          const labelRepo = count === 1 ? 'repositório' : 'repositórios';
+          return `
+            <div class="flex items-center justify-between text-slate-300">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color};"></span>
+                <span class="font-mono">${escapeHTML(lang)}</span>
+              </div>
+              <span class="font-mono text-slate-400">${count} ${labelRepo}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderProjectFilters(languages) {
+        const filtersContainer = document.getElementById('project-filters');
+        if (!filtersContainer) return;
+
+        let html = `
+          <button type="button" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-blue-600 text-white border border-blue-500 transition-colors">
+            Todos (${allRepositories.length})
+          </button>
+        `;
+
+        languages.forEach(lang => {
+          html += `
+            <button type="button" data-filter="${escapeHTML(lang)}" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#111622] hover:bg-[#182032] text-slate-300 border border-[#1f293d] transition-colors">
+              ${escapeHTML(lang)}
+            </button>
+          `;
+        });
+
+        filtersContainer.innerHTML = html;
+
+        filtersContainer.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.getAttribute('data-filter');
+
+            filtersContainer.querySelectorAll('.filter-btn').forEach(b => {
+              b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#111622] hover:bg-[#182032] text-slate-300 border border-[#1f293d] transition-colors';
+            });
+            btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-blue-600 text-white border border-blue-500 transition-colors';
+
+            const filtered = currentFilter === 'ALL'
+              ? allRepositories
+              : allRepositories.filter(r => r.language === currentFilter);
+
+            renderProjectsGrid(filtered);
+          });
+        });
+      }
+
+      function inferProjectContext(repo) {
+        if (repo.description && repo.description.trim().length > 0) {
+          return escapeHTML(repo.description);
+        }
+        if (repo.language) {
+          return `Repositório público de estudo e prática utilizando ${escapeHTML(repo.language)}, versionado no GitHub para consolidação de lógica e estruturação de código.`;
+        }
+        return 'Repositório público publicado no GitHub para registro de estudos, documentação e evolução prática em programação.';
+      }
+
+      function renderProjectsGrid(repos) {
+        const grid = document.getElementById('projects-grid');
+        const fallback = document.getElementById('projects-fallback');
+        if (!grid) return;
+
+        if (!repos || repos.length === 0) {
+          grid.innerHTML = '';
+          if (fallback) {
+            document.getElementById('fallback-title').textContent = 'Nenhum repositório encontrado para este filtro';
+            document.getElementById('fallback-desc').textContent = 'Selecione "Todos" acima ou acesse diretamente o perfil completo no GitHub.';
+            fallback.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (fallback) fallback.classList.add('hidden');
+
+        grid.innerHTML = repos.map(repo => {
+          const name = escapeHTML(repo.name);
+          const description = inferProjectContext(repo);
+          const updatedAt = formatDate(repo.updated_at);
+          const lang = repo.language ? escapeHTML(repo.language) : null;
+          const langColor = repo.language ? (LANGUAGE_COLORS[repo.language] || '#3b82f6') : '#64748b';
+          const topics = Array.isArray(repo.topics) ? repo.topics.slice(0, 4) : [];
+          const hasHomepage = repo.homepage && repo.homepage.trim().startsWith('http');
+
+          return `
+            <article class="flex flex-col justify-between p-6 rounded-2xl bg-[#111622] border border-[#1f293d] hover:border-blue-500/40 transition-all group">
+              <div>
+                <!-- Topo do Card -->
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                    </svg>
+                    <h3 class="text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors truncate" title="${name}">
+                      ${name}
+                    </h3>
+                  </div>
+                  ${repo.fork ? '<span class="px-2 py-0.5 rounded bg-[#182032] border border-[#1f293d] font-mono text-[10px] text-slate-400 shrink-0">Fork</span>' : ''}
+                </div>
+
+                <!-- Descrição / Contexto -->
+                <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                  ${description}
+                </p>
+
+                <!-- Tags de Tecnologia & Tópicos -->
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  ${lang ? `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#182032] border border-[#1f293d] font-mono text-[11px] text-slate-200">
+                      <span class="w-2 h-2 rounded-full" style="background-color: ${langColor};"></span>
+                      ${lang}
+                    </span>
+                  ` : ''}
+                  ${topics.map(t => `
+                    <span class="px-2.5 py-1 rounded-md bg-[#0a0d14] border border-[#1f293d] font-mono text-[11px] text-slate-400">
+                      #${escapeHTML(t)}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Rodapé do Card -->
+              <div class="pt-4 border-t border-[#1f293d] space-y-3">
+                <div class="flex items-center justify-between font-mono text-[11px] text-slate-500">
+                  <span>Atualizado em ${updatedAt}</span>
+                  ${repo.stargazers_count > 0 ? `<span>★ ${repo.stargazers_count}</span>` : ''}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#182032] hover:bg-[#1f293d] border border-[#2a3752] text-xs font-medium text-slate-200 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Código-fonte</span>
+                  </a>
+
+                  ${hasHomepage ? `
+                    <a href="${escapeHTML(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white transition-colors">
+                      <span>Visualizar</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderGitHubActivity(events, repos) {
+        const listEl = document.getElementById('github-activity-list');
+        if (!listEl) return;
+
+        // Se houver eventos públicos recentes da API /events/public
+        if (events && events.length > 0) {
+          const items = events.slice(0, 5).map(ev => {
+            const repoName = ev.repo ? escapeHTML(ev.repo.name) : GITHUB_USERNAME;
+            const dateStr = formatDate(ev.created_at);
+            let actionLabel = 'Atividade pública';
+
+            if (ev.type === 'PushEvent') {
+              const commitsCount = ev.payload && Array.isArray(ev.payload.commits) ? ev.payload.commits.length : 1;
+              actionLabel = `Enviou ${commitsCount} commit(s) para`;
+            } else if (ev.type === 'CreateEvent') {
+              const refType = ev.payload && ev.payload.ref_type ? ev.payload.ref_type : 'repositório';
+              actionLabel = `Criou ${refType} em`;
+            } else if (ev.type === 'WatchEvent') {
+              actionLabel = 'Marcou com estrela';
+            } else if (ev.type === 'ForkEvent') {
+              actionLabel = 'Realizou fork de';
+            }
+
+            return `
+              <div class="p-3.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm text-slate-300 truncate">
+                    <span class="text-slate-400">${actionLabel}</span>
+                    <a href="https://github.com/${repoName}" target="_blank" rel="noopener noreferrer" class="font-mono text-blue-400 hover:underline ml-1">${repoName}</a>
+                  </p>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500 shrink-0">${dateStr}</span>
+              </div>
+            `;
+          });
+
+          listEl.innerHTML = items.join('');
+          return;
+        }
+
+        // Fallback para atualizações recentes dos próprios repositórios
+        if (repos && repos.length > 0) {
+          listEl.innerHTML = repos.slice(0, 5).map(repo => `
+            <div class="p-3.5 rounded-xl bg-[#0a0d14] border border-[#1f293d] flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm text-slate-300 truncate">
+                  <span class="text-slate-400">Repositório atualizado:</span>
+                  <a href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-blue-400 hover:underline ml-1">${escapeHTML(repo.name)}</a>
+                </p>
+              </div>
+              <span class="font-mono text-[11px] text-slate-500 shrink-0">${formatDate(repo.updated_at)}</span>
+            </div>
+          `).join('');
+          return;
+        }
+
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs text-slate-400">
+            Nenhum evento público recente retornado pela API. Consulte o histórico completo diretamente em <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">github.com/Ramon-M321</a>.
+          </div>
+        `;
+      }
+
+      function handleGitHubFallback() {
+        const grid = document.getElementById('projects-grid');
+        const fallback = document.getElementById('projects-fallback');
+        const dynamicSkills = document.getElementById('dynamic-skills-tags');
+        const legendEl = document.getElementById('language-legend');
+        const activityList = document.getElementById('github-activity-list');
+
+        if (grid) grid.innerHTML = '';
+        if (fallback) fallback.classList.remove('hidden');
+
+        if (dynamicSkills) {
+          dynamicSkills.innerHTML = `
+            <span class="px-3 py-1.5 rounded-lg bg-[#182032] border border-[#1f293d] font-mono text-xs text-slate-400">
+              API do GitHub temporariamente indisponível — consulte github.com/Ramon-M321
+            </span>
+          `;
+        }
+
+        if (legendEl) {
+          legendEl.innerHTML = `<p class="text-xs text-slate-400">Dados em tempo real indisponíveis no momento.</p>`;
+        }
+
+        if (activityList) {
+          activityList.innerHTML = `
+            <div class="p-4 rounded-xl bg-[#0a0d14] border border-[#1f293d] text-xs text-slate-400">
+              Não foi possível carregar o feed de eventos da API do GitHub agora. Acesse <a href="https://github.com/Ramon-M321" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-mono">github.com/Ramon-M321</a> para ver commits e repositórios atualizados.
+            </div>
+          `;
+        }
+      }
+
+      // Inicializa carregamento dinâmico
+      fetchGitHubData();
+    })();
+  </script>
+</body>
+</html>
